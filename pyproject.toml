@@ -1,0 +1,23 @@
+[project]
+name = "atlassian-mcp-poc"
+version = "0.1.0"
+description = "Connect a local FastAPI app to the Atlassian Remote MCP server via OAuth 2.1 + DCR and inspect what tools/data it exposes for the signed-in account."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "mcp>=1.9.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+    "langgraph>=1.2.1",
+    "langchain-mcp-adapters>=0.2.2",
+    "langchain-openai>=1.2.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
